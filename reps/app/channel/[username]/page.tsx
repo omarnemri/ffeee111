@@ -175,7 +175,7 @@ export default function ChannelPage() {
 
         {/* Tabs */}
         <div className="px-3 sm:px-4 mb-5 sm:mb-8">
-          <CategoryTabs categories={TABS} selected={tab} onSelect={setTab} variant="underline" />
+          <CategoryTabs categories={TABS} selected={tab} onSelect={setTab} variant="pill" />
         </div>
 
         {/* Content */}

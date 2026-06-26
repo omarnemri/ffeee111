@@ -63,7 +63,7 @@ function SearchResults() {
         categories={tabs}
         selected={tab}
         onSelect={setTab}
-        variant="underline"
+        variant="pill"
         className="mb-5 sm:mb-8"
       />
 

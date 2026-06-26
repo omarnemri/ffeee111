@@ -67,7 +67,7 @@ function ExploreContent() {
           categories={["All", ...VIDEO_CATEGORIES]}
           selected={category}
           onSelect={setCategory}
-          variant="underline"
+          variant="pill"
         />
       </div>
 
