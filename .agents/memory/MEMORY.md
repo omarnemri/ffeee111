@@ -1,0 +1,3 @@
+- [Prisma v7 client init](prisma-v7-init.md) — v7 requires @prisma/adapter-pg; no url in schema.prisma; use prisma.config.ts for CLI
+- [REPS platform stack](reps-stack.md) — Next.js 16 / Prisma v7 / PostgreSQL heliumdb; key quirks for this environment
+- [Light Mode FOUC Fix](light-mode-fouc.md) — Hard-coded `dark` class on `<html>` in layout.tsx blocks theme toggle; pre-hydration script must go inside `<body>` first child, not `<head>`.
