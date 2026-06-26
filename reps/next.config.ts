@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  allowedDevOrigins: ["*.replit.dev", "*.kirk.replit.dev", "*.replit.app"],
+  allowedDevOrigins: ["*.replit.dev", "*.kirk.replit.dev", "*.riker.replit.dev", "*.replit.app"],
   ...(process.env.NODE_ENV !== "production" && {
     headers: async () => [
       {
@@ -24,6 +24,9 @@ const nextConfig: NextConfig = {
     serverActions: {
       bodySizeLimit: "500mb",
     },
+  },
+  turbopack: {
+    root: "/home/runner/workspace/reps",
   },
 };
 
