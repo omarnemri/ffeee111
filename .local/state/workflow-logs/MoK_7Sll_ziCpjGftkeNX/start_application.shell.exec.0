@@ -1,0 +1,114 @@
+
+> reps@0.1.0 dev
+> next dev --port 5000
+
+[1G[0K[1m[38;2;173;127;168m▲ Next.js 16.2.9[39m[22m (Turbopack)
+- Local:         http://localhost:5000
+- Network:       http://172.24.0.2:5000
+[32m[1m✓[22m[39m Ready in 416ms
+
+[37m[1m○[22m[39m Compiling / ...
+ GET / [32m200[39m in 5.5s[2m (next.js: 5.1s, proxy.ts: 199ms, application-code: 220ms)[22m
+ GET / [32m200[39m in 3.1s[2m (next.js: 2.8s, proxy.ts: 43ms, application-code: 298ms)[22m
+[31m[1m⨯[22m[39m Error: Failed to load external module @prisma/client-2c3a283f134fdcb6: Error: Cannot find module '.prisma/client/default'
+Require stack:
+- /home/runner/workspace/reps/node_modules/@prisma/client/default.js
+- /home/runner/workspace/reps/.next/dev/server/chunks/[root-of-the-server]__0g3logg._.js
+- /home/runner/workspace/reps/.next/dev/server/chunks/[turbopack]_runtime.js
+- /home/runner/workspace/reps/.next/dev/server/middleware.js
+- /home/runner/workspace/reps/node_modules/next/dist/server/next-server.js
+- /home/runner/workspace/reps/node_modules/next/dist/server/dev/next-dev-server.js
+- /home/runner/workspace/reps/node_modules/next/dist/server/next.js
+- /home/runner/workspace/reps/node_modules/next/dist/server/lib/start-server.js
+    at <unknown> (lib/db.ts:1:1)
+    at module evaluation (.next/dev/server/chunks/[root-of-the-server]__11ygbtk._.js:47:30)
+    at <unknown> (lib/auth.ts:1:1)
+    at module evaluation (.next/dev/server/chunks/[root-of-the-server]__11ygbtk._.js:101:30)
+    at <unknown> (app/api/auth/me/route.ts:2:1)
+    at module evaluation (.next/dev/server/chunks/[root-of-the-server]__11ygbtk._.js:199:30)
+    at Object.<anonymous> (.next/dev/server/app/api/auth/me/route.js:6:3)
+[31m[1m>[0m [90m1 |[0m [36mimport[0m { [33mPrismaClient[0m } [36mfrom[0m [32m"@prisma/client"[0m;
+  [90m  |[0m [31m[1m^[0m
+  [90m2 |[0m [36mimport[0m { [33mPrismaPg[0m } [36mfrom[0m [32m"@prisma/adapter-pg"[0m;
+  [90m3 |[0m
+  [90m4 |[0m [36mfunction[0m createPrismaClient() { {
+  page: [32m'/api/videos'[39m
+}
+[31m[1m⨯[22m[39m Error: Failed to load external module @prisma/client-2c3a283f134fdcb6: Error: Cannot find module '.prisma/client/default'
+Require stack:
+- /home/runner/workspace/reps/node_modules/@prisma/client/default.js
+- /home/runner/workspace/reps/.next/dev/server/chunks/[root-of-the-server]__0g3logg._.js
+- /home/runner/workspace/reps/.next/dev/server/chunks/[turbopack]_runtime.js
+- /home/runner/workspace/reps/.next/dev/server/middleware.js
+- /home/runner/workspace/reps/node_modules/next/dist/server/next-server.js
+- /home/runner/workspace/reps/node_modules/next/dist/server/dev/next-dev-server.js
+- /home/runner/workspace/reps/node_modules/next/dist/server/next.js
+- /home/runner/workspace/reps/node_modules/next/dist/server/lib/start-server.js
+    at <unknown> (lib/db.ts:1:1)
+    at module evaluation (.next/dev/server/chunks/[root-of-the-server]__11ygbtk._.js:47:30)
+    at <unknown> (lib/auth.ts:1:1)
+    at module evaluation (.next/dev/server/chunks/[root-of-the-server]__11ygbtk._.js:101:30)
+    at <unknown> (app/api/auth/me/route.ts:2:1)
+    at module evaluation (.next/dev/server/chunks/[root-of-the-server]__11ygbtk._.js:199:30)
+    at Object.<anonymous> (.next/dev/server/app/api/auth/me/route.js:6:3)
+[31m[1m>[0m [90m1 |[0m [36mimport[0m { [33mPrismaClient[0m } [36mfrom[0m [32m"@prisma/client"[0m;
+  [90m  |[0m [31m[1m^[0m
+  [90m2 |[0m [36mimport[0m { [33mPrismaPg[0m } [36mfrom[0m [32m"@prisma/adapter-pg"[0m;
+  [90m3 |[0m
+  [90m4 |[0m [36mfunction[0m createPrismaClient() { {
+  page: [32m'/api/videos'[39m
+}
+ GET /api/auth/me [31m500[39m in 3.9s[2m (next.js: 3.6s, application-code: 245ms)[22m
+ GET /api/videos?page=1&limit=24 [31m500[39m in 3.9s[2m (next.js: 3.9s, application-code: 10ms)[22m
+[31m[1m⨯[22m[39m Error: Failed to load external module @prisma/client-2c3a283f134fdcb6: Error: Cannot find module '.prisma/client/default'
+Require stack:
+- /home/runner/workspace/reps/node_modules/@prisma/client/default.js
+- /home/runner/workspace/reps/.next/dev/server/chunks/[root-of-the-server]__0g3logg._.js
+- /home/runner/workspace/reps/.next/dev/server/chunks/[turbopack]_runtime.js
+- /home/runner/workspace/reps/.next/dev/server/middleware.js
+- /home/runner/workspace/reps/node_modules/next/dist/server/next-server.js
+- /home/runner/workspace/reps/node_modules/next/dist/server/dev/next-dev-server.js
+- /home/runner/workspace/reps/node_modules/next/dist/server/next.js
+- /home/runner/workspace/reps/node_modules/next/dist/server/lib/start-server.js
+    at <unknown> (lib/db.ts:1:1)
+    at module evaluation (.next/dev/server/chunks/[root-of-the-server]__11ygbtk._.js:47:30)
+    at <unknown> (lib/auth.ts:1:1)
+    at module evaluation (.next/dev/server/chunks/[root-of-the-server]__11ygbtk._.js:101:30)
+    at <unknown> (app/api/auth/me/route.ts:2:1)
+    at module evaluation (.next/dev/server/chunks/[root-of-the-server]__11ygbtk._.js:199:30)
+    at Object.<anonymous> (.next/dev/server/app/api/auth/me/route.js:6:3)
+[31m[1m>[0m [90m1 |[0m [36mimport[0m { [33mPrismaClient[0m } [36mfrom[0m [32m"@prisma/client"[0m;
+  [90m  |[0m [31m[1m^[0m
+  [90m2 |[0m [36mimport[0m { [33mPrismaPg[0m } [36mfrom[0m [32m"@prisma/adapter-pg"[0m;
+  [90m3 |[0m
+  [90m4 |[0m [36mfunction[0m createPrismaClient() { {
+  page: [32m'/api/videos'[39m
+}
+[31m[1m⨯[22m[39m Error: Failed to load external module @prisma/client-2c3a283f134fdcb6: Error: Cannot find module '.prisma/client/default'
+Require stack:
+- /home/runner/workspace/reps/node_modules/@prisma/client/default.js
+- /home/runner/workspace/reps/.next/dev/server/chunks/[root-of-the-server]__0g3logg._.js
+- /home/runner/workspace/reps/.next/dev/server/chunks/[turbopack]_runtime.js
+- /home/runner/workspace/reps/.next/dev/server/middleware.js
+- /home/runner/workspace/reps/node_modules/next/dist/server/next-server.js
+- /home/runner/workspace/reps/node_modules/next/dist/server/dev/next-dev-server.js
+- /home/runner/workspace/reps/node_modules/next/dist/server/next.js
+- /home/runner/workspace/reps/node_modules/next/dist/server/lib/start-server.js
+    at <unknown> (lib/db.ts:1:1)
+    at module evaluation (.next/dev/server/chunks/[root-of-the-server]__11ygbtk._.js:47:30)
+    at <unknown> (lib/auth.ts:1:1)
+    at module evaluation (.next/dev/server/chunks/[root-of-the-server]__11ygbtk._.js:101:30)
+    at <unknown> (app/api/auth/me/route.ts:2:1)
+    at module evaluation (.next/dev/server/chunks/[root-of-the-server]__11ygbtk._.js:199:30)
+    at Object.<anonymous> (.next/dev/server/app/api/auth/me/route.js:6:3)
+[31m[1m>[0m [90m1 |[0m [36mimport[0m { [33mPrismaClient[0m } [36mfrom[0m [32m"@prisma/client"[0m;
+  [90m  |[0m [31m[1m^[0m
+  [90m2 |[0m [36mimport[0m { [33mPrismaPg[0m } [36mfrom[0m [32m"@prisma/adapter-pg"[0m;
+  [90m3 |[0m
+  [90m4 |[0m [36mfunction[0m createPrismaClient() { {
+  page: [32m'/api/auth/me'[39m
+}
+ GET /api/videos?page=1&limit=24 [31m500[39m in 49ms[2m (next.js: 28ms, application-code: 20ms)[22m
+ GET /api/auth/me [31m500[39m in 39ms[2m (next.js: 30ms, application-code: 8ms)[22m
+[?25h
+[1G[0K⠙[1G[0K

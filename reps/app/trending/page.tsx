@@ -77,7 +77,7 @@ export default function TrendingPage() {
             <motion.div key="content" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }}>
               {videos.slice(0, 3).length > 0 && (
                 <div className="mb-8 sm:mb-10">
-                  <p className="text-[9px] font-semibold text-[var(--text-muted)] uppercase tracking-[0.14em] mb-4 sm:mb-5">🔥 Top This Week</p>
+                  <p className="text-[9px] font-semibold text-[var(--text-muted)] uppercase tracking-[0.14em] mb-4 sm:mb-5">Top This Week</p>
                   <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
                     {videos.slice(0, 3).map((video, i) => (
                       <div key={video.id} className="relative">
