@@ -57,7 +57,7 @@ export function Navbar({ onMenuToggle }: { onMenuToggle: () => void }) {
           >
             <ArrowLeft className="w-5 h-5" />
           </button>
-          <div className="flex-1 flex items-center h-10 rounded-full border border-[var(--border)] bg-[var(--bg-elevated)] overflow-hidden focus-within:border-zinc-500 transition-all">
+          <div className="flex items-center h-10 w-full rounded-full border border-[var(--border)] bg-[var(--bg-elevated)] overflow-hidden focus-within:border-[var(--text-muted)] focus-within:bg-[var(--bg-surface)] focus-within:shadow-md transition-all duration-200">
             <input
               ref={mobileSearchRef}
               type="text"
@@ -98,7 +98,7 @@ export function Navbar({ onMenuToggle }: { onMenuToggle: () => void }) {
 
         {/* Desktop search bar */}
         <form onSubmit={handleSearch} className="hidden md:flex flex-1 max-w-2xl mx-auto">
-          <div className="flex items-center h-10 w-full rounded-full border border-[var(--border)] bg-[var(--bg-elevated)] overflow-hidden focus-within:border-zinc-500 transition-all shadow-sm">
+          <div className="flex items-center h-10 w-full rounded-full border border-[var(--border)] bg-[var(--bg-elevated)] overflow-hidden focus-within:border-[var(--text-muted)] focus-within:bg-[var(--bg-surface)] focus-within:shadow-md transition-all duration-200 shadow-sm">
             <input
               type="text"
               value={searchQuery}
