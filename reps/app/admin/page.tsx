@@ -20,7 +20,7 @@ export default function AdminPage() {
   if (!user || (user.role !== "ADMIN" && user.role !== "MODERATOR")) {
     return (
       <AppLayout>
-        <div className="text-center py-24">
+        <div className="text-center py-16 sm:py-24">
           <Shield className="w-10 h-10 text-red-500 mx-auto mb-4" />
           <h2 className="text-sm font-semibold text-zinc-400 tracking-tight">Access Denied</h2>
           <p className="text-zinc-600 text-xs mt-1">You need admin privileges to access this area.</p>
@@ -35,15 +35,15 @@ export default function AdminPage() {
     { label: "Total Views",       value: formatViews(stats.totalViews),       icon: Eye,           href: null                 },
     { label: "Comments",          value: formatViews(stats.totalComments),    icon: MessageCircle, href: null                 },
     { label: "Pending Review",    value: stats.pendingModeration,             icon: AlertTriangle, href: "/admin/moderation"  },
-    { label: "Rejected Videos",   value: stats.rejectedVideos,                icon: XCircle,       href: "/admin/moderation"  },
+    { label: "Rejected",          value: stats.rejectedVideos,                icon: XCircle,       href: "/admin/moderation"  },
     { label: "New Users (30d)",   value: stats.recentUsers,                   icon: TrendingUp,    href: "/admin/users"       },
-    { label: "Published Videos",  value: stats.publishedVideos,               icon: CheckCircle,   href: null                 },
+    { label: "Published",         value: stats.publishedVideos,               icon: CheckCircle,   href: null                 },
   ] : [];
 
   return (
     <AppLayout>
       <div className="max-w-6xl mx-auto">
-        <div className="flex items-center gap-3 mb-8">
+        <div className="flex items-center gap-3 mb-5 sm:mb-8">
           <div className="w-9 h-9 rounded-md bg-zinc-900 border border-zinc-800 flex items-center justify-center">
             <Shield className="w-4 h-4 text-red-500" />
           </div>
@@ -53,28 +53,28 @@ export default function AdminPage() {
           </div>
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mb-5 sm:mb-8">
           {loading
-            ? Array.from({ length: 8 }).map((_, i) => <div key={i} className="h-24 rounded-lg skeleton" />)
+            ? Array.from({ length: 8 }).map((_, i) => <div key={i} className="h-20 sm:h-24 rounded-lg skeleton" />)
             : adminCards.map(({ label, value, icon: Icon, href }) => {
                 const card = (
-                  <div className={`bg-zinc-900 rounded-lg border border-zinc-800/60 p-4 ${href ? "hover:border-zinc-700 transition-all cursor-pointer" : ""}`}>
-                    <div className="flex items-center justify-between mb-3">
-                      <div className="w-8 h-8 rounded-md bg-zinc-800 flex items-center justify-center">
-                        <Icon className="w-4 h-4 text-zinc-500" />
+                  <div className={`bg-zinc-900 rounded-lg border border-zinc-800/60 p-3 sm:p-4 ${href ? "hover:border-zinc-700 transition-all cursor-pointer" : ""}`}>
+                    <div className="flex items-center justify-between mb-2 sm:mb-3">
+                      <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-md bg-zinc-800 flex items-center justify-center">
+                        <Icon className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-zinc-500" />
                       </div>
-                      {href && <ArrowUpRight className="w-3.5 h-3.5 text-zinc-700" />}
+                      {href && <ArrowUpRight className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-zinc-700" />}
                     </div>
-                    <p className="text-xl font-bold text-zinc-100 tracking-tight">{value}</p>
-                    <p className="text-[11px] text-zinc-600 mt-0.5 tracking-wide">{label}</p>
+                    <p className="text-lg sm:text-xl font-bold text-zinc-100 tracking-tight">{value}</p>
+                    <p className="text-[10px] sm:text-[11px] text-zinc-600 mt-0.5 tracking-wide">{label}</p>
                   </div>
                 );
                 return href ? <Link key={label} href={href}>{card}</Link> : <div key={label}>{card}</div>;
               })}
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-zinc-900 rounded-lg border border-zinc-800/60 p-5">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+          <div className="bg-zinc-900 rounded-lg border border-zinc-800/60 p-4 sm:p-5">
             <h2 className="text-sm font-semibold text-zinc-300 flex items-center gap-2 mb-4 tracking-tight">
               <AlertTriangle className="w-4 h-4 text-yellow-500" /> Quick Actions
             </h2>
@@ -89,7 +89,7 @@ export default function AdminPage() {
                   <div className="w-7 h-7 rounded-md bg-zinc-800 flex items-center justify-center shrink-0">
                     <Icon className="w-3.5 h-3.5 text-zinc-500 group-hover:text-zinc-300 transition-colors" />
                   </div>
-                  <span className="flex-1 text-sm text-zinc-400 group-hover:text-zinc-200 transition-colors">{label}</span>
+                  <span className="flex-1 text-xs sm:text-sm text-zinc-400 group-hover:text-zinc-200 transition-colors">{label}</span>
                   {badge != null && badge > 0 && (
                     <span className="px-1.5 py-0.5 bg-red-900/60 text-red-400 text-[10px] rounded font-bold border border-red-800/40">{badge}</span>
                   )}
@@ -99,7 +99,7 @@ export default function AdminPage() {
             </div>
           </div>
 
-          <div className="bg-zinc-900 rounded-lg border border-zinc-800/60 p-5">
+          <div className="bg-zinc-900 rounded-lg border border-zinc-800/60 p-4 sm:p-5">
             <h2 className="text-sm font-semibold text-zinc-300 flex items-center gap-2 mb-4 tracking-tight">
               <BarChart3 className="w-4 h-4 text-zinc-500" /> Platform Health
             </h2>

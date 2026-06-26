@@ -41,7 +41,7 @@ export default function NotificationsPage() {
   if (!user) {
     return (
       <AppLayout>
-        <div className="text-center py-24">
+        <div className="text-center py-16 sm:py-24">
           <Bell className="w-10 h-10 text-zinc-700 mx-auto mb-4" />
           <h2 className="text-sm font-semibold text-zinc-500 tracking-tight">Sign in to see notifications</h2>
         </div>
@@ -52,7 +52,7 @@ export default function NotificationsPage() {
   return (
     <AppLayout>
       <div className="max-w-2xl mx-auto">
-        <div className="flex items-center justify-between mb-8">
+        <div className="flex items-center justify-between mb-5 sm:mb-8">
           <div className="flex items-center gap-3">
             <div className="relative w-9 h-9 rounded-md bg-zinc-900 border border-zinc-800 flex items-center justify-center">
               <Bell className="w-4 h-4 text-zinc-500" />
@@ -68,8 +68,10 @@ export default function NotificationsPage() {
             </div>
           </div>
           {unreadCount > 0 && (
-            <button onClick={markAllRead} className="text-xs text-zinc-500 hover:text-zinc-300 font-medium flex items-center gap-1 transition-colors">
-              <CheckCheck className="w-3.5 h-3.5" /> Mark all read
+            <button onClick={markAllRead} className="text-xs text-zinc-500 hover:text-zinc-300 font-medium flex items-center gap-1.5 transition-colors py-2 px-3 rounded-md hover:bg-zinc-900">
+              <CheckCheck className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">Mark all read</span>
+              <span className="sm:hidden">Read all</span>
             </button>
           )}
         </div>
@@ -87,7 +89,7 @@ export default function NotificationsPage() {
             ))}
           </div>
         ) : notifications.length === 0 ? (
-          <div className="text-center py-20">
+          <div className="text-center py-16 sm:py-20">
             <Bell className="w-10 h-10 text-zinc-700 mx-auto mb-4" />
             <h3 className="text-sm font-semibold text-zinc-500 tracking-tight">No notifications yet</h3>
             <p className="text-zinc-700 text-xs mt-1">We&apos;ll notify you about new subscribers, comments, and more</p>

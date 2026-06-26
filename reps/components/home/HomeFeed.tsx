@@ -48,12 +48,12 @@ export function HomeFeed() {
   return (
     <div>
       {/* YouTube-style pill filter chips */}
-      <div className="flex gap-2 overflow-x-auto pb-4 mb-6 scrollbar-hide">
+      <div className="flex gap-2 overflow-x-auto pb-3 mb-5 scrollbar-hide -mx-3 px-3 sm:mx-0 sm:px-0">
         {ALL_CATEGORIES.map((cat) => (
           <button
             key={cat}
             onClick={() => setCategory(cat)}
-            className={`shrink-0 px-3 py-1.5 rounded-lg text-sm font-medium transition-all whitespace-nowrap ${
+            className={`shrink-0 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all whitespace-nowrap ${
               category === cat
                 ? "bg-[var(--text-primary)] text-[var(--bg-base)]"
                 : "bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:bg-[var(--hover-bg)]"
@@ -66,8 +66,8 @@ export function HomeFeed() {
 
       {loading && videos.length === 0 ? (
         <div>
-          <div className="aspect-video rounded-xl skeleton mb-8 max-h-96" />
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+          <div className="aspect-video rounded-xl skeleton mb-5 sm:mb-8 max-h-96" />
+          <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4">
             {Array.from({ length: 8 }).map((_, i) => <VideoSkeleton key={i} />)}
           </div>
         </div>
@@ -82,11 +82,11 @@ export function HomeFeed() {
       ) : (
         <>
           {featuredVideo && (
-            <div className="mb-8">
-              <div className="grid grid-cols-1 lg:grid-cols-5 gap-4">
+            <div className="mb-5 sm:mb-8">
+              <div className="grid grid-cols-1 lg:grid-cols-5 gap-3 sm:gap-4">
                 <div className="lg:col-span-3"><VideoCard video={featuredVideo} layout="featured" /></div>
                 {gridVideos.slice(0, 2).length > 0 && (
-                  <div className="lg:col-span-2 space-y-4">
+                  <div className="hidden lg:block lg:col-span-2 space-y-4">
                     {gridVideos.slice(0, 2).map((v) => <VideoCard key={v.id} video={v} />)}
                   </div>
                 )}
@@ -94,7 +94,7 @@ export function HomeFeed() {
             </div>
           )}
           {gridVideos.slice(2).length > 0 && (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+            <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4">
               {gridVideos.slice(2).map((video) => <VideoCard key={video.id} video={video} />)}
             </div>
           )}

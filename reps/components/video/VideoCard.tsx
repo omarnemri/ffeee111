@@ -32,8 +32,8 @@ export function VideoCard({ video, layout = "grid", showChannel = true }: VideoC
 
   if (layout === "list") {
     return (
-      <Link href={`/watch/${video.id}`} className="flex gap-2 group p-2 rounded-xl hover:bg-[var(--hover-bg)] transition-colors">
-        <div className="relative w-40 aspect-video shrink-0 rounded-lg overflow-hidden bg-[var(--bg-elevated)]">
+      <Link href={`/watch/${video.id}`} className="flex gap-2 sm:gap-2 group p-1.5 sm:p-2 rounded-xl hover:bg-[var(--hover-bg)] transition-colors">
+        <div className="relative w-32 sm:w-40 aspect-video shrink-0 rounded-lg overflow-hidden bg-[var(--bg-elevated)]">
           {video.thumbnailUrl ? (
             <img src={video.thumbnailUrl} alt={video.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
           ) : (

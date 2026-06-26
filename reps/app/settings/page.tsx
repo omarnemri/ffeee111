@@ -27,7 +27,7 @@ const TABS: { key: SettingsTab; label: string; icon: ElementType; danger?: boole
 
 const inputCls = "w-full px-3 py-2 rounded-md bg-zinc-950 border border-zinc-800 text-zinc-100 placeholder-zinc-600 focus:outline-none focus:border-zinc-500 focus:ring-1 focus:ring-white/10 text-sm transition-all";
 const labelCls = "block text-[10px] font-semibold text-zinc-600 mb-1.5 uppercase tracking-[0.1em]";
-const cardCls = "bg-zinc-900 border border-zinc-800/60 rounded-lg p-5 space-y-4";
+const cardCls = "bg-zinc-900 border border-zinc-800/60 rounded-lg p-4 sm:p-5 space-y-4";
 const sectionTitle = "text-xs font-semibold text-zinc-400 mb-3 tracking-tight";
 
 export default function SettingsPage() {
@@ -42,13 +42,32 @@ export default function SettingsPage() {
   return (
     <AppLayout>
       <div className="max-w-5xl mx-auto">
-        <div className="mb-8">
+        <div className="mb-5 sm:mb-8">
           <h1 className="text-base font-semibold text-zinc-100 tracking-tight">Settings</h1>
           <p className="text-xs text-zinc-600 mt-0.5">Manage your account, preferences, and integrations</p>
         </div>
 
+        {/* Mobile: horizontal scrollable tabs */}
+        <div className="flex lg:hidden gap-0 overflow-x-auto scrollbar-hide border-b border-zinc-800/60 mb-6 -mx-3 px-3">
+          {TABS.map(({ key, label, icon: Icon, danger }) => (
+            <button
+              key={key}
+              onClick={() => setTab(key)}
+              className={`flex items-center gap-1.5 px-3 py-2.5 text-xs font-medium whitespace-nowrap border-b-2 shrink-0 transition-colors -mb-px ${
+                tab === key
+                  ? danger ? "border-red-400 text-red-400" : "border-[var(--primary)] text-zinc-100"
+                  : danger ? "border-transparent text-red-500/50" : "border-transparent text-zinc-600 hover:text-zinc-400"
+              }`}
+            >
+              <Icon className="w-3.5 h-3.5 shrink-0" strokeWidth={tab === key ? 2 : 1.5} />
+              {label}
+            </button>
+          ))}
+        </div>
+
         <div className="flex gap-8">
-          <nav className="shrink-0 w-44">
+          {/* Desktop: vertical sidebar nav */}
+          <nav className="hidden lg:block shrink-0 w-44">
             <ul className="space-y-px">
               {TABS.map(({ key, label, icon: Icon, danger }) => (
                 <li key={key}>
@@ -94,8 +113,8 @@ function SectionHeader({ title, description }: { title: string; description?: st
 
 function Toggle({ checked, onChange, label, description }: { checked: boolean; onChange: (v: boolean) => void; label: string; description?: string }) {
   return (
-    <div className="flex items-center justify-between py-2.5 border-b border-zinc-800/40 last:border-0">
-      <div>
+    <div className="flex items-center justify-between py-2.5 border-b border-zinc-800/40 last:border-0 gap-4">
+      <div className="min-w-0">
         <p className="text-sm text-zinc-300 font-medium">{label}</p>
         {description && <p className="text-xs text-zinc-600 mt-0.5">{description}</p>}
       </div>
@@ -152,9 +171,9 @@ function ProfileSection({ user, onSave }: { user: any; onSave: () => void }) {
       <SectionHeader title="Account & Profile" description="Update your public channel identity and personal information." />
       <div className={cardCls}>
         <p className={sectionTitle}>Profile Picture</p>
-        <div className="flex items-center gap-5">
+        <div className="flex items-center gap-4">
           <div className="relative shrink-0">
-            <div className="w-16 h-16 rounded-full bg-zinc-700 flex items-center justify-center text-zinc-200 text-xl font-semibold overflow-hidden ring-2 ring-zinc-600">
+            <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-zinc-700 flex items-center justify-center text-zinc-200 text-xl font-semibold overflow-hidden ring-2 ring-zinc-600">
               {form.avatar ? <img src={form.avatar} alt="" className="w-full h-full object-cover" /> : getInitials(user.displayName)}
             </div>
             {uploadingAvatar && (
@@ -163,21 +182,11 @@ function ProfileSection({ user, onSave }: { user: any; onSave: () => void }) {
               </div>
             )}
           </div>
-          <div className="flex-1">
-            <p className="text-sm font-medium text-zinc-300 mb-1">Upload a photo from your device</p>
-            <p className="text-xs text-zinc-600 mb-3">JPG, PNG, or WebP · Max 5 MB · Will be displayed as a circle</p>
-            <input
-              ref={fileInputRef}
-              type="file"
-              accept="image/jpeg,image/png,image/webp,image/gif"
-              onChange={handleAvatarFile}
-              className="hidden"
-              id="avatar-upload"
-            />
-            <label
-              htmlFor="avatar-upload"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold cursor-pointer transition-colors bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-200"
-            >
+          <div className="flex-1 min-w-0">
+            <p className="text-sm font-medium text-zinc-300 mb-1">Upload a photo</p>
+            <p className="text-xs text-zinc-600 mb-3 hidden sm:block">JPG, PNG, or WebP · Max 5 MB</p>
+            <input ref={fileInputRef} type="file" accept="image/jpeg,image/png,image/webp,image/gif" onChange={handleAvatarFile} className="hidden" id="avatar-upload" />
+            <label htmlFor="avatar-upload" className="inline-flex items-center gap-2 px-3 sm:px-4 py-2 rounded-full text-xs font-semibold cursor-pointer transition-colors bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-200">
               {uploadingAvatar ? <Loader className="w-3.5 h-3.5 animate-spin" /> : <Upload className="w-3.5 h-3.5" />}
               {uploadingAvatar ? "Uploading..." : "Choose Photo"}
             </label>
@@ -214,7 +223,7 @@ function ProfileSection({ user, onSave }: { user: any; onSave: () => void }) {
       </div>
       <div className={cardCls}>
         <p className={sectionTitle}>Banner Image URL</p>
-        <input type="url" value={form.banner} onChange={upd("banner")} placeholder="https://example.com/banner.jpg (2560×1440)" className={inputCls} />
+        <input type="url" value={form.banner} onChange={upd("banner")} placeholder="https://example.com/banner.jpg" className={inputCls} />
       </div>
       <button type="submit" disabled={saving} className="flex items-center gap-2 px-5 py-2 rounded-md text-sm font-semibold tracking-wide transition-colors disabled:opacity-50 bg-[var(--primary)] text-[var(--primary-fg)] hover:bg-[var(--primary-hover)]">
         {saving ? <Loader className="w-3.5 h-3.5 animate-spin" /> : <Save className="w-3.5 h-3.5" />}
@@ -240,10 +249,10 @@ function AppearanceSection({ theme, setTheme }: { theme: ThemeMode; setTheme: (t
       <SectionHeader title="Appearance & Playback" description="Control how REPS looks and how videos play back." />
       <div className={cardCls}>
         <p className={sectionTitle}>Theme</p>
-        <div className="grid grid-cols-3 gap-3">
+        <div className="grid grid-cols-3 gap-2 sm:gap-3">
           {themes.map(({ value, label, icon: Icon, desc }) => (
             <button key={value} type="button" onClick={() => setTheme(value)}
-              className={`flex flex-col items-start gap-2 p-3 rounded-md border text-left transition-all ${
+              className={`flex flex-col items-start gap-2 p-2.5 sm:p-3 rounded-md border text-left transition-all ${
                 theme === value ? "border-[var(--primary)] bg-[var(--accent-muted)] text-zinc-100" : "border-zinc-800 hover:border-zinc-700 text-zinc-500 hover:text-zinc-400"
               }`}>
               <div className="flex items-center justify-between w-full">
@@ -252,7 +261,7 @@ function AppearanceSection({ theme, setTheme }: { theme: ThemeMode; setTheme: (t
               </div>
               <div>
                 <p className="text-xs font-semibold">{label}</p>
-                <p className={`text-[10px] mt-0.5 leading-relaxed ${theme === value ? "text-zinc-500" : "text-zinc-700"}`}>{desc}</p>
+                <p className={`text-[10px] mt-0.5 leading-relaxed hidden sm:block ${theme === value ? "text-zinc-500" : "text-zinc-700"}`}>{desc}</p>
               </div>
             </button>
           ))}
@@ -314,7 +323,7 @@ function PrivacySection() {
   const [prefs, setPrefs] = useState({ defaultVisibility: "PUBLIC" as "PUBLIC"|"UNLISTED"|"PRIVATE", whoCanComment: "everyone" as "everyone"|"subscribers"|"none", showInSearch: true, showLikedVideos: false });
   const upd = (k: keyof typeof prefs) => (v: any) => setPrefs((p) => ({ ...p, [k]: v }));
 
-  const selBtn = (active: boolean) => `py-1.5 px-2 rounded-md text-xs font-medium tracking-wide transition-all border ${active ? "bg-[var(--primary)] text-[var(--primary-fg)] border-[var(--primary)]" : "bg-zinc-950 border-zinc-800 text-zinc-500 hover:border-zinc-600 hover:text-zinc-300"}`;
+  const selBtn = (active: boolean) => `py-2 px-2 rounded-md text-xs font-medium tracking-wide transition-all border ${active ? "bg-[var(--primary)] text-[var(--primary-fg)] border-[var(--primary)]" : "bg-zinc-950 border-zinc-800 text-zinc-500 hover:border-zinc-600 hover:text-zinc-300"}`;
 
   return (
     <div className="space-y-4">
@@ -334,7 +343,7 @@ function PrivacySection() {
         <div>
           <label className={labelCls}>Who Can Comment</label>
           <div className="grid grid-cols-3 gap-2">
-            {([{v:"everyone",l:"Everyone"},{v:"subscribers",l:"Subscribers"},{v:"none",l:"No one"}] as const).map(({v,l}) => (
+            {([{v:"everyone",l:"Everyone"},{v:"subscribers",l:"Subs"},{v:"none",l:"No one"}] as const).map(({v,l}) => (
               <button key={v} type="button" onClick={() => upd("whoCanComment")(v)} className={selBtn(prefs.whoCanComment === v)}>{l}</button>
             ))}
           </div>
@@ -373,13 +382,13 @@ function DeveloperSection() {
           <span className="px-1.5 py-0.5 bg-zinc-800 text-zinc-500 text-[10px] font-semibold rounded tracking-wide border border-zinc-700">BETA</span>
         </div>
         <div className="flex gap-2">
-          <div className="flex-1 relative">
+          <div className="flex-1 relative min-w-0">
             <Key className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-zinc-600" />
             <input type={showKey ? "text" : "password"} value={showKey ? apiKey : masked} readOnly className="w-full pl-9 pr-3 py-2 rounded-md bg-zinc-950 border border-zinc-800 text-zinc-500 text-xs font-mono cursor-default" />
           </div>
-          <button onClick={() => setShowKey(!showKey)} className="p-2 rounded-md bg-zinc-950 border border-zinc-800 text-zinc-500 hover:text-zinc-300 transition-colors">{showKey ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}</button>
-          <button onClick={copyKey} className="p-2 rounded-md bg-zinc-950 border border-zinc-800 text-zinc-500 hover:text-zinc-300 transition-colors">{copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}</button>
-          <button onClick={() => toast("Key rotation coming soon")} className="p-2 rounded-md bg-zinc-950 border border-zinc-800 text-zinc-500 hover:text-zinc-300 transition-colors"><RefreshCw className="w-3.5 h-3.5" /></button>
+          <button onClick={() => setShowKey(!showKey)} className="p-2 rounded-md bg-zinc-950 border border-zinc-800 text-zinc-500 hover:text-zinc-300 transition-colors shrink-0">{showKey ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}</button>
+          <button onClick={copyKey} className="p-2 rounded-md bg-zinc-950 border border-zinc-800 text-zinc-500 hover:text-zinc-300 transition-colors shrink-0">{copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}</button>
+          <button onClick={() => toast("Key rotation coming soon")} className="p-2 rounded-md bg-zinc-950 border border-zinc-800 text-zinc-500 hover:text-zinc-300 transition-colors shrink-0"><RefreshCw className="w-3.5 h-3.5" /></button>
         </div>
       </div>
       <div className={cardCls}>
@@ -432,66 +441,83 @@ function DangerSection({ user }: { user: any }) {
       <div className={cardCls}>
         <p className={sectionTitle}>Security</p>
         {!showPasswordForm ? (
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between gap-4">
             <div>
               <p className="text-sm text-zinc-300 font-medium">Password</p>
               <p className="text-xs text-zinc-600 mt-0.5">Change your account password</p>
             </div>
-            <button onClick={() => setShowPasswordForm(true)} className="flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-300 text-xs font-medium tracking-wide transition-colors">
-              <Lock className="w-3 h-3" /> Change Password
+            <button onClick={() => setShowPasswordForm(true)} className="flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-300 text-xs font-medium tracking-wide transition-colors shrink-0">
+              <Lock className="w-3 h-3" /> Change
             </button>
           </div>
         ) : (
           <form onSubmit={handlePasswordChange} className="space-y-3">
-            <div>
-              <label className={labelCls}>Current Password</label>
-              <div className="relative">
-                <input type={showPw ? "text" : "password"} value={passwords.current} onChange={(e) => setPasswords((p) => ({ ...p, current: e.target.value }))} className={inputCls + " pr-10"} placeholder="••••••••" />
-                <button type="button" onClick={() => setShowPw(!showPw)} className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-600 hover:text-zinc-400">{showPw ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}</button>
+            {[
+              { label: "Current Password", field: "current" },
+              { label: "New Password", field: "next" },
+              { label: "Confirm New Password", field: "confirm" },
+            ].map(({ label, field }) => (
+              <div key={field}>
+                <label className={labelCls}>{label}</label>
+                <div className="relative">
+                  <input
+                    type={showPw ? "text" : "password"}
+                    value={passwords[field as keyof typeof passwords]}
+                    onChange={(e) => setPasswords((p) => ({ ...p, [field]: e.target.value }))}
+                    className={inputCls + " pr-10"}
+                    required
+                  />
+                  <button type="button" onClick={() => setShowPw(!showPw)} className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-600 hover:text-zinc-400">
+                    {showPw ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
+                  </button>
+                </div>
               </div>
-            </div>
-            <div><label className={labelCls}>New Password</label><input type="password" value={passwords.next} onChange={(e) => setPasswords((p) => ({ ...p, next: e.target.value }))} className={inputCls} placeholder="Min. 8 characters" /></div>
-            <div><label className={labelCls}>Confirm New Password</label><input type="password" value={passwords.confirm} onChange={(e) => setPasswords((p) => ({ ...p, confirm: e.target.value }))} className={inputCls} placeholder="Repeat new password" /></div>
-            <div className="flex gap-2">
-              <button type="submit" className="px-4 py-1.5 rounded-md text-xs font-semibold transition-colors bg-[var(--primary)] text-[var(--primary-fg)] hover:bg-[var(--primary-hover)]">Update Password</button>
-              <button type="button" onClick={() => setShowPasswordForm(false)} className="px-4 py-1.5 rounded-md bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-400 text-xs font-medium transition-colors">Cancel</button>
+            ))}
+            <div className="flex gap-2 pt-1">
+              <button type="submit" className="flex items-center gap-1.5 px-4 py-1.5 rounded-md bg-[var(--primary)] text-[var(--primary-fg)] text-xs font-semibold transition-colors">
+                <Save className="w-3 h-3" /> Update Password
+              </button>
+              <button type="button" onClick={() => setShowPasswordForm(false)} className="px-4 py-1.5 rounded-md bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-400 text-xs font-medium transition-colors">
+                Cancel
+              </button>
             </div>
           </form>
         )}
       </div>
-      <div className={cardCls}>
-        <div className="flex items-center justify-between">
-          <div>
-            <p className="text-sm text-zinc-300 font-medium">Download Your Data</p>
-            <p className="text-xs text-zinc-600 mt-0.5">Export all your videos, comments, and account data</p>
-          </div>
-          <button onClick={() => toast("Data export will be emailed within 24 hours")} className="flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-300 text-xs font-medium tracking-wide transition-colors">
-            <Download className="w-3 h-3" /> Request Export
-          </button>
-        </div>
-      </div>
-      <div className="bg-red-950/20 border border-red-800/40 rounded-lg p-5 space-y-4">
-        <div className="flex items-center gap-2 mb-1">
-          <AlertTriangle className="w-4 h-4 text-red-500 shrink-0" />
-          <p className="text-sm font-semibold text-red-400">Delete Account</p>
-        </div>
-        <p className="text-xs text-zinc-500 leading-relaxed">Permanently delete your account, all uploaded videos, comments, and data. <strong className="text-red-400">This cannot be undone.</strong></p>
+
+      <div className={cardCls + " border-red-900/40"}>
+        <p className={sectionTitle + " text-red-500/70"}>Delete Account</p>
+        <p className="text-xs text-zinc-600 leading-relaxed">Permanently delete your account, all videos, comments, and data. This cannot be undone.</p>
         {!showDeleteConfirm ? (
-          <button onClick={() => setShowDeleteConfirm(true)} className="flex items-center gap-2 px-4 py-1.5 rounded-md bg-red-600/20 hover:bg-red-600/30 border border-red-600/30 text-red-400 text-xs font-semibold tracking-wide transition-colors">
+          <button onClick={() => setShowDeleteConfirm(true)} className="flex items-center gap-2 px-4 py-2 rounded-md bg-red-950/50 hover:bg-red-900/50 border border-red-900/60 text-red-400 text-xs font-medium tracking-wide transition-colors mt-2">
             <Trash2 className="w-3.5 h-3.5" /> Delete My Account
           </button>
         ) : (
-          <div className="space-y-3">
-            <p className="text-xs text-zinc-500">Type <span className="font-mono font-bold text-red-400">DELETE/{user.username}</span> to confirm:</p>
-            <input type="text" value={deleteInput} onChange={(e) => setDeleteInput(e.target.value)} placeholder={`DELETE/${user.username}`} className="w-full px-3 py-2 rounded-md bg-zinc-950 border border-red-800/40 text-zinc-100 placeholder-zinc-700 focus:outline-none text-sm font-mono" />
+          <div className="space-y-3 mt-2">
+            <p className="text-xs text-zinc-500">Type <span className="font-mono text-zinc-300">{user.username}</span> to confirm:</p>
+            <input value={deleteInput} onChange={(e) => setDeleteInput(e.target.value)} className={inputCls} placeholder={user.username} />
             <div className="flex gap-2">
-              <button type="button" disabled={deleteInput !== `DELETE/${user.username}`} onClick={() => toast.error("Contact support to delete your account")} className="flex items-center gap-2 px-4 py-1.5 rounded-md bg-red-700 hover:bg-red-600 text-white text-xs font-semibold transition-colors disabled:opacity-40 disabled:cursor-not-allowed">
-                <Trash2 className="w-3.5 h-3.5" /> Confirm Delete
+              <button
+                disabled={deleteInput !== user.username}
+                className="flex items-center gap-1.5 px-4 py-1.5 rounded-md bg-red-600 hover:bg-red-500 text-white text-xs font-semibold disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                onClick={() => toast.error("Account deletion requires additional verification")}
+              >
+                <Trash2 className="w-3 h-3" /> Confirm Delete
               </button>
-              <button type="button" onClick={() => { setShowDeleteConfirm(false); setDeleteInput(""); }} className="px-4 py-1.5 rounded-md bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-400 text-xs font-medium transition-colors">Cancel</button>
+              <button onClick={() => { setShowDeleteConfirm(false); setDeleteInput(""); }} className="px-4 py-1.5 rounded-md bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-400 text-xs font-medium transition-colors">
+                Cancel
+              </button>
             </div>
           </div>
         )}
+      </div>
+
+      <div className={cardCls}>
+        <p className={sectionTitle}>Data Export</p>
+        <p className="text-xs text-zinc-600 leading-relaxed">Download all your data including videos, comments, and account information.</p>
+        <button onClick={() => toast("Data export coming soon")} className="flex items-center gap-2 px-4 py-2 rounded-md bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-300 text-xs font-medium tracking-wide transition-colors mt-2">
+          <Download className="w-3.5 h-3.5" /> Export My Data
+        </button>
       </div>
     </div>
   );

@@ -7,7 +7,7 @@ import { useAuth } from "@/context/AuthContext";
 import { useTheme } from "@/context/ThemeContext";
 import { Logo } from "@/components/ui/Logo";
 import { getInitials } from "@/lib/utils";
-import { Search, Upload, Bell, Menu, Sun, Moon, ChevronDown, User, Settings, LogOut, Shield, BarChart3 } from "lucide-react";
+import { Search, Upload, Bell, Menu, Sun, Moon, ChevronDown, User, Settings, LogOut, Shield, BarChart3, X, ArrowLeft } from "lucide-react";
 
 export function Navbar({ onMenuToggle }: { onMenuToggle: () => void }) {
   const { user, logout } = useAuth();
@@ -16,7 +16,9 @@ export function Navbar({ onMenuToggle }: { onMenuToggle: () => void }) {
   const [searchQuery, setSearchQuery] = useState("");
   const [showDropdown, setShowDropdown] = useState(false);
   const [notifCount] = useState(0);
+  const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const mobileSearchRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     function handleClick(e: MouseEvent) {
@@ -28,19 +30,65 @@ export function Navbar({ onMenuToggle }: { onMenuToggle: () => void }) {
     return () => document.removeEventListener("mousedown", handleClick);
   }, []);
 
+  useEffect(() => {
+    if (mobileSearchOpen) {
+      setTimeout(() => mobileSearchRef.current?.focus(), 100);
+    }
+  }, [mobileSearchOpen]);
+
   const isDark = resolvedTheme === "dark";
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
-    if (searchQuery.trim()) router.push(`/search?q=${encodeURIComponent(searchQuery.trim())}`);
+    if (searchQuery.trim()) {
+      router.push(`/search?q=${encodeURIComponent(searchQuery.trim())}`);
+      setMobileSearchOpen(false);
+    }
   };
+
+  if (mobileSearchOpen) {
+    return (
+      <nav className="fixed top-0 left-0 right-0 z-50 h-14 bg-[var(--bg-base)]/95 backdrop-blur-md border-b border-[var(--border)]">
+        <form onSubmit={handleSearch} className="flex items-center h-full px-3 gap-2">
+          <button
+            type="button"
+            onClick={() => setMobileSearchOpen(false)}
+            className="p-2 rounded-full hover:bg-[var(--hover-bg)] transition-colors text-[var(--text-muted)]"
+          >
+            <ArrowLeft className="w-5 h-5" />
+          </button>
+          <div className="flex-1 flex items-center h-10 rounded-full border border-[var(--border)] bg-[var(--bg-elevated)] overflow-hidden focus-within:border-zinc-500 transition-all">
+            <input
+              ref={mobileSearchRef}
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search videos, creators..."
+              className="flex-1 h-full pl-4 pr-2 bg-transparent text-[var(--text-primary)] placeholder-[var(--text-muted)] focus:outline-none text-sm"
+            />
+            {searchQuery && (
+              <button type="button" onClick={() => setSearchQuery("")} className="p-2 text-[var(--text-muted)]">
+                <X className="w-4 h-4" />
+              </button>
+            )}
+          </div>
+          <button
+            type="submit"
+            className="p-2 rounded-full bg-[var(--bg-elevated)] border border-[var(--border)] text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors"
+          >
+            <Search className="w-4 h-4" />
+          </button>
+        </form>
+      </nav>
+    );
+  }
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 h-14 bg-[var(--bg-base)]/95 backdrop-blur-md border-b border-[var(--border)]">
-      <div className="flex items-center h-full px-4 gap-4">
+      <div className="flex items-center h-full px-3 md:px-4 gap-2 md:gap-4">
         <button
           onClick={onMenuToggle}
-          className="p-2 rounded-full hover:bg-[var(--hover-bg)] transition-colors text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+          className="p-2 rounded-full hover:bg-[var(--hover-bg)] transition-colors text-[var(--text-muted)] hover:text-[var(--text-primary)] shrink-0"
           aria-label="Toggle sidebar"
         >
           <Menu className="w-5 h-5" />
@@ -48,9 +96,9 @@ export function Navbar({ onMenuToggle }: { onMenuToggle: () => void }) {
 
         <Link href="/" className="shrink-0"><Logo size="sm" /></Link>
 
-        {/* YouTube-style pill search bar */}
-        <form onSubmit={handleSearch} className="flex-1 max-w-2xl mx-auto">
-          <div className="flex items-center h-10 rounded-full border border-[var(--border)] bg-[var(--bg-elevated)] overflow-hidden focus-within:border-zinc-500 transition-all shadow-sm">
+        {/* Desktop search bar */}
+        <form onSubmit={handleSearch} className="hidden md:flex flex-1 max-w-2xl mx-auto">
+          <div className="flex items-center h-10 w-full rounded-full border border-[var(--border)] bg-[var(--bg-elevated)] overflow-hidden focus-within:border-zinc-500 transition-all shadow-sm">
             <input
               type="text"
               value={searchQuery}
@@ -68,30 +116,36 @@ export function Navbar({ onMenuToggle }: { onMenuToggle: () => void }) {
           </div>
         </form>
 
-        <div className="flex items-center gap-1 shrink-0">
+        {/* Spacer on mobile */}
+        <div className="flex-1 md:hidden" />
+
+        <div className="flex items-center gap-0.5 md:gap-1 shrink-0">
+          {/* Mobile search icon */}
           <button
-            onClick={() => setTheme(isDark ? "light" : "dark")}
-            className="p-2 rounded-full hover:bg-[var(--hover-bg)] transition-colors text-[var(--text-muted)] hover:text-[var(--text-primary)]"
-            aria-label="Toggle theme"
+            onClick={() => setMobileSearchOpen(true)}
+            className="md:hidden p-2 rounded-full hover:bg-[var(--hover-bg)] transition-colors text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+            aria-label="Search"
           >
-            {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+            <Search className="w-5 h-5" />
           </button>
+
+          
 
           {user ? (
             <>
               <Link
                 href="/upload"
-                className="hidden sm:flex items-center gap-1.5 px-4 py-1.5 rounded-full text-sm font-medium transition-colors bg-[var(--primary)] text-[var(--primary-fg)] hover:bg-[var(--primary-hover)]"
+                className="hidden sm:flex items-center gap-1.5 px-3 md:px-4 py-1.5 rounded-full text-sm font-medium transition-colors bg-[var(--primary)] text-[var(--primary-fg)] hover:bg-[var(--primary-hover)]"
               >
                 <Upload className="w-3.5 h-3.5" />
-                Upload
+                <span className="hidden lg:inline">Upload</span>
               </Link>
 
               <Link
                 href="/notifications"
                 className="relative p-2 rounded-full hover:bg-[var(--hover-bg)] transition-colors text-[var(--text-muted)] hover:text-[var(--text-primary)]"
               >
-                <Bell className="w-4 h-4" />
+                <Bell className="w-4 h-4 md:w-4 md:h-4" />
                 {notifCount > 0 && (
                   <span className="absolute top-0.5 right-0.5 w-3.5 h-3.5 bg-red-500 rounded-full text-white text-[9px] flex items-center justify-center font-bold">
                     {notifCount > 9 ? "9+" : notifCount}
@@ -149,18 +203,19 @@ export function Navbar({ onMenuToggle }: { onMenuToggle: () => void }) {
               </div>
             </>
           ) : (
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1.5 md:gap-2">
               <Link
                 href="/login"
-                className="px-4 py-1.5 rounded-full text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--hover-bg)] transition-colors border border-[var(--border)]"
+                className="px-3 md:px-4 py-1.5 rounded-full text-xs md:text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--hover-bg)] transition-colors border border-[var(--border)]"
               >
                 Sign In
               </Link>
               <Link
                 href="/register"
-                className="px-4 py-1.5 rounded-full text-sm font-semibold transition-colors bg-[var(--primary)] text-[var(--primary-fg)] hover:bg-[var(--primary-hover)]"
+                className="px-3 md:px-4 py-1.5 rounded-full text-xs md:text-sm font-semibold transition-colors bg-[var(--primary)] text-[var(--primary-fg)] hover:bg-[var(--primary-hover)]"
               >
-                Get Started
+                <span className="hidden sm:inline">Get Started</span>
+                <span className="sm:hidden">Join</span>
               </Link>
             </div>
           )}

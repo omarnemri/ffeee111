@@ -8,7 +8,7 @@ import { CommentSection } from "@/components/video/CommentSection";
 import { VideoCard } from "@/components/video/VideoCard";
 import { formatViews, timeAgo, getInitials, formatSubscribers } from "@/lib/utils";
 import toast from "react-hot-toast";
-import { ThumbsUp, ThumbsDown, Share2, Bell, CheckCircle, Eye, Calendar, Tag, Flag, Scissors } from "lucide-react";
+import { ThumbsUp, ThumbsDown, Share2, Bell, CheckCircle, Eye, Calendar, Tag, Flag } from "lucide-react";
 
 export function WatchPage({ videoId }: { videoId: string }) {
   const { user } = useAuth();
@@ -73,7 +73,7 @@ export function WatchPage({ videoId }: { videoId: string }) {
 
   if (!video) {
     return (
-      <div className="max-w-7xl mx-auto text-center py-24">
+      <div className="max-w-7xl mx-auto text-center py-16 sm:py-24">
         <h2 className="text-lg font-semibold text-[var(--text-primary)] mb-2">Video not found</h2>
         <p className="text-[var(--text-muted)] text-sm mb-6">This video may have been removed or is unavailable.</p>
         <Link href="/" className="px-6 py-2.5 rounded-full text-sm font-semibold transition-colors bg-[var(--primary)] text-[var(--primary-fg)] hover:bg-[var(--primary-hover)]">
@@ -87,10 +87,10 @@ export function WatchPage({ videoId }: { videoId: string }) {
 
   return (
     <div className="max-w-7xl mx-auto">
-      <div className="flex flex-col xl:flex-row gap-6">
+      <div className="flex flex-col xl:flex-row gap-4 xl:gap-6">
         <div className="flex-1 min-w-0">
 
-          {/* Video player with ambient glow */}
+          {/* Video player */}
           {video.videoUrl ? (
             <VideoPlayer src={video.videoUrl} poster={video.thumbnailUrl} title={video.title} />
           ) : (
@@ -100,15 +100,15 @@ export function WatchPage({ videoId }: { videoId: string }) {
           )}
 
           {/* Title */}
-          <h1 className="text-xl font-bold text-[var(--text-primary)] leading-snug mt-3">
+          <h1 className="text-base sm:text-lg xl:text-xl font-bold text-[var(--text-primary)] leading-snug mt-3">
             {video.title}
           </h1>
 
-          {/* Channel + Subscribe + Action buttons row */}
-          <div className="flex flex-wrap items-center justify-between gap-3 mt-3">
+          {/* Channel + Subscribe + Action buttons */}
+          <div className="flex flex-col sm:flex-row sm:flex-wrap items-start sm:items-center justify-between gap-3 mt-3">
             {/* Channel info */}
             <Link href={`/channel/${video.author.username}`} className="flex items-center gap-3 group min-w-0">
-              <div className="w-10 h-10 rounded-full bg-zinc-700 flex items-center justify-center text-zinc-200 font-semibold text-sm overflow-hidden shrink-0 ring-2 ring-zinc-600 group-hover:ring-zinc-400 transition-all">
+              <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-zinc-700 flex items-center justify-center text-zinc-200 font-semibold text-sm overflow-hidden shrink-0 ring-2 ring-zinc-600 group-hover:ring-zinc-400 transition-all">
                 {video.author.avatar ? (
                   <img src={video.author.avatar} alt="" className="w-full h-full object-cover" />
                 ) : (
@@ -125,10 +125,10 @@ export function WatchPage({ videoId }: { videoId: string }) {
             </Link>
 
             {/* Right side: subscribe + actions */}
-            <div className="flex items-center gap-2 flex-wrap">
+            <div className="flex items-center gap-2 flex-wrap w-full sm:w-auto">
               <button
                 onClick={handleSubscribe}
-                className={`flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-semibold transition-all ${
+                className={`flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-full text-sm font-semibold transition-all ${
                   isSubscribed
                     ? "bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:bg-[var(--hover-bg)] border border-[var(--border)]"
                     : "bg-[var(--primary)] text-[var(--primary-fg)] hover:bg-[var(--primary-hover)]"
@@ -142,15 +142,15 @@ export function WatchPage({ videoId }: { videoId: string }) {
               <div className="flex items-center bg-[var(--bg-surface)] border border-[var(--border)] rounded-full overflow-hidden">
                 <button
                   onClick={() => handleLike("LIKE")}
-                  className={`flex items-center gap-1.5 pl-4 pr-3 py-2 text-sm font-semibold transition-colors hover:bg-[var(--hover-bg)] ${userLike === "LIKE" ? "text-[var(--text-primary)]" : "text-[var(--text-muted)]"}`}
+                  className={`flex items-center gap-1.5 pl-3 sm:pl-4 pr-2 sm:pr-3 py-2 text-sm font-semibold transition-colors hover:bg-[var(--hover-bg)] ${userLike === "LIKE" ? "text-[var(--text-primary)]" : "text-[var(--text-muted)]"}`}
                 >
                   <ThumbsUp className={`w-4 h-4 ${userLike === "LIKE" ? "fill-current" : ""}`} />
-                  {likes > 0 && <span>{formatViews(likes)}</span>}
+                  {likes > 0 && <span className="text-xs">{formatViews(likes)}</span>}
                 </button>
                 <div className="w-px h-5 bg-[var(--border)]" />
                 <button
                   onClick={() => handleLike("DISLIKE")}
-                  className={`flex items-center gap-1.5 pl-3 pr-4 py-2 text-sm font-semibold transition-colors hover:bg-[var(--hover-bg)] ${userLike === "DISLIKE" ? "text-[var(--text-primary)]" : "text-[var(--text-muted)]"}`}
+                  className={`flex items-center gap-1.5 pl-2 sm:pl-3 pr-3 sm:pr-4 py-2 text-sm font-semibold transition-colors hover:bg-[var(--hover-bg)] ${userLike === "DISLIKE" ? "text-[var(--text-primary)]" : "text-[var(--text-muted)]"}`}
                 >
                   <ThumbsDown className={`w-4 h-4 ${userLike === "DISLIKE" ? "fill-current" : ""}`} />
                 </button>
@@ -159,12 +159,12 @@ export function WatchPage({ videoId }: { videoId: string }) {
               {/* Share */}
               <button
                 onClick={() => { navigator.clipboard?.writeText(window.location.href); toast.success("Link copied!"); }}
-                className="flex items-center gap-1.5 px-4 py-2 rounded-full bg-[var(--bg-surface)] border border-[var(--border)] hover:bg-[var(--hover-bg)] text-sm font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
+                className="flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-full bg-[var(--bg-surface)] border border-[var(--border)] hover:bg-[var(--hover-bg)] text-sm font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
               >
-                <Share2 className="w-4 h-4" /> Share
+                <Share2 className="w-4 h-4" />
+                <span className="hidden sm:inline">Share</span>
               </button>
 
-              {/* More / Report */}
               <button className="p-2 rounded-full hover:bg-[var(--hover-bg)] text-[var(--text-muted)] hover:text-[var(--text-secondary)] transition-colors">
                 <Flag className="w-4 h-4" />
               </button>
@@ -172,7 +172,7 @@ export function WatchPage({ videoId }: { videoId: string }) {
           </div>
 
           {/* Meta row */}
-          <div className="flex items-center gap-3 mt-3 text-sm text-[var(--text-muted)]">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-3 mt-3 text-xs sm:text-sm text-[var(--text-muted)]">
             <span className="flex items-center gap-1.5"><Eye className="w-3.5 h-3.5" />{formatViews(video.views)} views</span>
             <span>·</span>
             <span>{timeAgo(displayDate)}</span>
@@ -184,14 +184,14 @@ export function WatchPage({ videoId }: { videoId: string }) {
             )}
           </div>
 
-          {/* Description box — YouTube style */}
+          {/* Description box */}
           {(video.description || (video.tags?.length > 0)) && (
             <div
-              className="mt-3 rounded-xl bg-[var(--bg-surface)] hover:bg-[var(--hover-bg)] transition-colors cursor-pointer px-4 py-3"
+              className="mt-3 rounded-xl bg-[var(--bg-surface)] hover:bg-[var(--hover-bg)] transition-colors cursor-pointer px-3 sm:px-4 py-3"
               onClick={() => setShowFullDesc(!showFullDesc)}
             >
               {video.description && (
-                <div className={`overflow-hidden transition-all duration-300 ease-in-out ${showFullDesc ? "max-h-[800px]" : "max-h-[4.5rem]"}`}>
+                <div className={`overflow-hidden transition-all duration-300 ease-in-out ${showFullDesc ? "max-h-[800px]" : "max-h-[3rem] sm:max-h-[4.5rem]"}`}>
                   <p className="text-sm text-[var(--text-secondary)] leading-relaxed whitespace-pre-wrap">
                     {video.description}
                   </p>
@@ -223,7 +223,7 @@ export function WatchPage({ videoId }: { videoId: string }) {
         {/* Up next sidebar */}
         <div className="xl:w-96 shrink-0">
           <p className="text-sm font-semibold text-[var(--text-primary)] mb-3">Up next</p>
-          <div className="space-y-2">
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-1 gap-2">
             {relatedVideos.filter((v) => v.id !== videoId).slice(0, 8).map((v) => (
               <VideoCard key={v.id} video={v} layout="list" />
             ))}
